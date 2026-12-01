@@ -115,6 +115,6 @@ search one of those in its place unless they ask for it. An answer that asks
 which city, or which of two places you sent, is a question for the user: ask
 it, then call again with one place. Send `lat`/`lng` only for "near me".
 
-On `rate_limited`, wait the seconds given and retry. On
+On `rate_limited` or `server_busy`, wait the seconds given and retry. On
 `insufficient_credits` or `quota_exceeded`, stop: the answer says what
 happened and what to do next.

@@ -52,7 +52,7 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 400,
-          "description": "How many to return. Defaults to 20, in order; show them in that order, and leave this field out — the default is almost always the one to send.\n\nA smaller number does not come back sooner. The sentences are written in parallel and released in rank order, so the first card arrives at the same moment whether you asked for 12 or 50.\n\nSo send a number only when the person wants a short list — never to go faster, because there is no faster here."
+          "description": "How many to return. Defaults to 50, in order; show them in that order, and leave this field out — the default is almost always the one to send.\n\nA smaller number does not come back sooner. The sentences are written in parallel and released in rank order, so the first card arrives at the same moment whether you asked for 12 or 50.\n\nSo send a number only when the person wants a short list — never to go faster, because there is no faster here."
         },
         "cursor": {
           "type": "string",
