@@ -48,6 +48,28 @@
             "start"
           ]
         },
+        "effort": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "How much comes back. Left out it is `low`: up to 100 results. `medium`: up to 150. `high`: up to 200, read from further down what is on, the first 50 with a reason. More costs more."
+        },
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "hosts",
+              "audience_fit",
+              "information",
+              "tags"
+            ]
+          },
+          "description": "More about each result, only when the person needs it: `hosts` (who puts it on), `audience_fit` (who it suits), `information` (the page's practical notes), `tags`. Left out, a result still has its time, place, price, link and picture."
+        },
         "limit": {
           "type": "integer",
           "minimum": 1,

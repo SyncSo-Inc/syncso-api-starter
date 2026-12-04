@@ -62,6 +62,15 @@ Leave `limit` out: the answer is then as long as the request has answers —
 a page of 50 for a narrow request, up to 100 for a wide one. A smaller
 number does not come back sooner.
 
+Three things are yours to choose. Leave each out unless the ask calls for
+it: each makes the answer longer and costs more.
+
+- `effort`: how much comes back. `low` is the default, up to 100 results;
+  `medium` up to 150; `high` up to 200, the first 50 with a reason.
+- `reasons: true`: a sentence on each result saying why it fits them.
+- `include`: more on every result — `hosts` (who puts it on),
+  `audience_fit` (who it suits), `information` (practical notes), `tags`.
+
 ## Showing the answer
 
 Each row arrives finished, laid out as the card to show:
