@@ -55,12 +55,12 @@ order is that judgement. Show them in the order given. Picking your
 favourites out of the middle discards the only part of the work you cannot
 redo from a list.
 
-An answer takes 8-12 seconds with reasons and 3-6 without.
+An answer takes about 4 to 7 seconds, and a few more when its rows carry
+reasons.
 
-Leave `limit` out: it is 20, and that is almost always the right ask. A
-smaller number does not come back sooner — the sentences are written in
-parallel and released in rank order, so the first card arrives at the same
-moment either way.
+Leave `limit` out: the answer is then as long as the request has answers —
+a page of 50 for a narrow request, up to 100 for a wide one. A smaller
+number does not come back sooner.
 
 ## Showing the answer
 
@@ -72,9 +72,15 @@ Each row arrives finished, laid out as the card to show:
     time · location · price
     [Book](the booking link)
 
-Pass them on in that shape and that order, all of them, top to bottom.
-Please don't reorder everything, and please don't investigate everything,
-because the user needs the results fast.
+Pass them on in that shape and that order, top to bottom. Please don't
+reorder everything, and please don't investigate everything, because the
+user needs the results fast.
+
+An answer is never shorter than 50 rows, so a request with few answers is
+filled out with what is nearest to it. The answer says so: its second line
+gives how many rows answer the request, and the rows after the heading
+NEAR IT, NOT ANSWERS TO IT are the rest. Those are what else is around,
+not what was asked for.
 
 A row may carry a sentence saying why it suits this person, or may not.
 When it does, use it as written — rewriting it costs the reader the
@@ -94,15 +100,13 @@ correct you before reading on.
 
 - **More**: the same `request` with the `cursor` from the last answer.
   Nothing else changed. An expired cursor means asking again without one.
+- **More to explore**: an answer ends with counts of what else is on: how
+  much of what was asked for there is, how much more across the whole city
+  or over the next week, and what types of thing are on in that place and
+  time. They are counts, not results.
 - **A change of mind** ("too far", "something cheaper", "actually Friday"):
   a new call with the change folded into `request`. Say the whole thing
   again, not just the correction.
-- **More about one row**: `get_details` with its id and
-  `kind: "experience"` — every row here is one, so there is nothing to
-  work out. It returns the whole schedule
-  rather than the next dates, the venue as a place, where else it is
-  listed. Several ids can go in one call. Do not paste what
-  it returns at the user: material for your paragraph, not the answer.
 
 ## When an answer is empty or fails
 

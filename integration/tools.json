@@ -2,7 +2,7 @@
   {
     "type": "function",
     "name": "find_things_to_do",
-    "description": "The tool to reach for whenever someone asks what to do, where to go, what is on, or wants a day or an evening planned.\n\nSend what they said, in their words. When they named what they want, send just that: their tastes would pull the answer off the direction they chose. When the ask is open, add what you know about them that would change which plans are right — who they are, what they have liked, disliked or already done, who they are with. Either way, say what they cannot do or must avoid. One call. We read everything on in that window and that area — a thousand rows and more — and return the ones that fit, in order, each with a sentence saying why it is there.\n\nDO NOT split the request into searches, and do not re-rank or filter what comes back. The ordering is the answer: it was made by reading every candidate against this person's actual request, which is work no selection from a results list can redo. Show them in the order given.\n\nKeyword searches miss the local life — a Go night at a cafe, a running club, an origami meetup, a free park tour — because\nnone of it describes itself in the words anyone would search for. Reading every row is how those are found.\n\nNew York and the San Francisco Bay Area only for now. If they have not said which city, ask them first; an ask with no place is answered with that question.\n\n8-12 seconds for a screenful (the first 50 results) with reasons, 3-6 seconds without; a larger `limit` is what makes it slower.",
+    "description": "The tool to reach for whenever someone asks what to do, where to go, what is on, or wants a day or an evening planned.\n\nSend what they said, in their words. When they named what they want, send just that: their tastes would pull the answer off the direction they chose. When the ask is open, add what you know about them that would change which plans are right — who they are, what they have liked, disliked or already done, who they are with. Either way, say what they cannot do or must avoid. One call. We read everything on in that window and that area — a thousand rows and more — and return the ones that fit, in order.\n\nDO NOT split the request into searches, and do not re-rank or filter what comes back. The ordering is the answer: it was made by reading every candidate against this person's actual request, which is work no selection from a results list can redo. Show them in the order given.\n\nKeyword searches miss the local life — a Go night at a cafe, a running club, an origami meetup, a free park tour — because\nnone of it describes itself in the words anyone would search for. Reading every row is how those are found.\n\nNew York and the San Francisco Bay Area only for now. If they have not said which city, ask them first; an ask with no place is answered with that question.\n\nAbout 4 to 7 seconds, and a few more when the rows carry reasons.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -52,7 +52,7 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 400,
-          "description": "How many to return. Defaults to 50, in order; show them in that order, and leave this field out — the default is almost always the one to send.\n\nA smaller number does not come back sooner. The sentences are written in parallel and released in rank order, so the first card arrives at the same moment whether you asked for 12 or 50.\n\nSo send a number only when the person wants a short list — never to go faster, because there is no faster here."
+          "description": "How many to return. Leave it out: the answer is then as long as the request has answers — 50 for a narrow request, up to 100 for a wide one — in order. A smaller number does not come back sooner; send one only when the person wants a short list."
         },
         "cursor": {
           "type": "string",
@@ -60,50 +60,11 @@
         },
         "reasons": {
           "type": "boolean",
-          "description": "Leave this out: each result comes with a sentence saying why it fits, and that sentence is what to show the person. Send false only when you will not show it — the ranked results come back alone. A next page keeps the first page's choice."
+          "description": "Send true when you will show the person why each result fits: each row then carries a sentence saying so, and the answer takes a few seconds longer and costs a little more. Left out, rows come without one. A next page keeps the first page's choice."
         }
       },
       "required": [
         "request"
-      ]
-    }
-  },
-  {
-    "type": "function",
-    "name": "get_details",
-    "description": "The full record behind a search result, by its id. A search row is a summary; this is everything we hold about that one thing — its whole schedule rather than the next dates, the venue as a place rather than an address, and where else it is listed.\n\nCall it when the row in front of you does not answer what you are about to say. Several ids can go in one call. Not for pictures — the search row already carries the image URL, and this returns none.",
-    "parameters": {
-      "type": "object",
-      "properties": {
-        "items": {
-          "type": "array",
-          "minItems": 1,
-          "maxItems": 20,
-          "description": "The results to look up, up to 20 at once. One entry per id.",
-          "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "description": "The id shown on a search result."
-              },
-              "kind": {
-                "type": "string",
-                "enum": [
-                  "experience"
-                ],
-                "description": "Always experience."
-              }
-            },
-            "required": [
-              "id",
-              "kind"
-            ]
-          }
-        }
-      },
-      "required": [
-        "items"
       ]
     }
   }
