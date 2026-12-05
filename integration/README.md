@@ -33,7 +33,7 @@ done. The tool definitions and the full guidance arrive on connect.
 
 **If it doesn't**, add [`tools.json`](tools.json) to your model's tool list
 (OpenAI function format; [`tools.anthropic.json`](tools.anthropic.json) is
-the same two tools in Anthropic's shape) and route the calls through
+the same tool in Anthropic's shape) and route the calls through
 [`execute.ts`](execute.ts):
 
 ```ts
@@ -53,22 +53,21 @@ request come back ranked:
 node --env-file=.env integration/execute.ts
 ```
 
-## The two tools
+## The tool
 
 | Tool | What | Cost |
 |---|---|---|
-| `find_things_to_do` | The whole ask in one call — events, shows, classes, restaurants, bars, museums — ranked, each with a reason | 2-5 credits for the first 50 results (2-3 without reasons) |
-| `get_details` | Everything about results the user picked, several ids in one call | 1 credit per call |
+| `find_things_to_do` | The whole ask in one call — events, shows, classes, restaurants, bars, museums — ranked | By `effort`: 2-4 credits at `low` (the default, up to 100 results), 2-5 at `medium` (up to 150), 2-7 at `high` (up to 200). A reason on every result (`reasons: true`) adds 2 credits per 50. |
 
-Two, deliberately. Every tool definition is re-sent on every model request
+One, deliberately. Every tool definition is re-sent on every model request
 for the life of your integration, alongside whatever else you have mounted,
-so a tool has to earn that standing cost. The New York clock arrives with
-the connection and on every result rather than as a tool; the city list is
-one city.
+so a tool has to earn that standing cost. Each result already carries its
+link, so there is no second tool to look one up. The New York clock arrives
+with the connection and on every result rather than as a tool.
 
-An answer takes 11-16 seconds for a screenful. Send the whole request as
-one call — do not split it into several searches, and do not re-rank what
-comes back.
+An answer takes about 4-7 seconds, a few more with reasons. Send the whole
+request as one call — do not split it into several searches, and do not
+re-rank what comes back.
 
 ## What you must supply
 

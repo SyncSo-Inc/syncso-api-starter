@@ -11,7 +11,7 @@
 const MCP_URL = process.env.SYNCSO_MCP_URL ?? "https://rtdb.syncso.com/partner/mcp";
 
 export async function executeSyncSoTool(
-  name: "find_things_to_do" | "get_details",
+  name: "find_things_to_do",
   args: Record<string, unknown>,
   apiKey = process.env.SYNCSO_API_KEY,
 ): Promise<{ text: string; isError: boolean }> {
@@ -29,8 +29,8 @@ export async function executeSyncSoTool(
       method: "tools/call",
       params: { name, arguments: args },
     }),
-    // find_things_to_do reads every candidate before it answers: 11-16s is
-    // typical, so leave room for the slow tail.
+    // find_things_to_do reads every candidate before it answers: 4-7s is
+    // typical, a few more with reasons, so leave room for the slow tail.
     signal: AbortSignal.timeout(60_000),
   });
 
@@ -51,8 +51,9 @@ export async function executeSyncSoTool(
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { text, isError } = await executeSyncSoTool("find_things_to_do", {
     request:
-      "Live jazz or a comedy show tonight, then somewhere for a cocktail " +
-      "nearby. Two of us, mid-30s, would rather sit than stand.",
+      "Live jazz or a comedy show tonight in the West Village, New York, then " +
+      "somewhere for a cocktail nearby. Two of us, mid-30s, would rather sit " +
+      "than stand.",
     limit: 5,
   });
   console.log(isError ? `Error: ${text}` : text);

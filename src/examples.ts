@@ -345,10 +345,12 @@ async function featuredPaged(): Promise<void> {
 // === /intelligence =======================================================
 // Ask what someone should do, in the words they would use. Everything on in
 // that window and area is read against the request -- a thousand rows and
-// more -- and comes back ranked, each result carrying a sentence you can
-// show verbatim. About 8-12s and 2-5 credits (2-3 with `reasons: false`),
-// against about a second and 1 for search, so it earns its keep when you
-// have something to say about the person.
+// more -- and comes back ranked. About 4-7s and, at the default `effort`
+// ("low", up to 100 results), 2-4 credits; "medium" (up to 150) is 2-5 and
+// "high" (up to 200) 2-7. `reasons: true` puts a sentence you can show
+// verbatim on each result, for 2 credits per 50 and a few seconds more.
+// Against about a second and 1 credit for search, it earns its keep when
+// you have something to say about the person.
 //
 // Two rules the shape turns on: send the whole request as ONE `message`
 // however many interests it names, and show the results in the order given.
@@ -363,8 +365,8 @@ function printAnswer(res: AskResponse): void {
     const whenText = row.ongoing && row.end
       ? `on now, through ${row.end.slice(0, 10)}`
       : row.start?.slice(0, 16).replace("T", " ") ?? "";
-    const cost = row.is_free ? "Free"
-      : row.price_min != null ? `$${row.price_min}` : "";
+    // One label, ready to show: "Free", "$25", "$10–$40", "From $25".
+    const cost = typeof row.price_label === "string" ? row.price_label : "";
     console.log(`${i + 1}. ${row.title}`);
     console.log(`   ${[whenText, place, cost].filter(Boolean).join(" · ")}`);
     // The reason, not a placeholder -- rewriting it costs the reader the
@@ -388,6 +390,7 @@ async function liThreeFriends(): Promise<void> {
       "Three of us are visiting NYC for the first time, mid-twenties, staying "
       + "in SoHo, out tonight. Something social but not touristy, around $$ a "
       + "head. We like live music and bars and would rather not do anything formal.",
+    reasons: true,
     limit: 10,
   };
   head(11, "Local Intelligence — three friends, first time in NYC", "/intelligence", body);
@@ -412,6 +415,7 @@ async function liConstraints(): Promise<void> {
       + "access is required. They want to sit together and talk, not stand in "
       + "a crowd. Under $60 a head.",
     place: "Lower East Side",
+    reasons: true,
     limit: 10,
   };
   head(12, "Local Intelligence — hard constraints, read not matched", "/intelligence", body);
@@ -437,6 +441,7 @@ async function liTwoWindows(): Promise<void> {
     // with Saturday morning between them, which is not searched. One span
     // from Friday 17:00 to Saturday 23:59 would answer with it.
     when: thisWeekend(),
+    reasons: true,
     limit: 10,
   };
   head(13, "Local Intelligence — two windows, and the gap between them", "/intelligence", body);
@@ -457,6 +462,7 @@ async function liLandmark(): Promise<void> {
     message: "Somewhere quiet to read for an hour this afternoon.",
     place: "near the Guggenheim",
     radius_mi: 1,
+    reasons: true,
     limit: 10,
   };
   head(14, "Local Intelligence — a landmark, not a neighbourhood", "/intelligence", body);
@@ -467,7 +473,10 @@ async function liLandmark(): Promise<void> {
   footer(res, started);
 }
 
-/** 15. The next page: the same body, plus the cursor. Nothing else changes. */
+/**
+ * 15. The next page: the same body, plus the cursor. Nothing else changes.
+ * No `reasons` here: the default answer, ranked, with no sentence on each.
+ */
 async function liNextPage(): Promise<void> {
   const body = { message: "what is on tonight in the East Village", limit: 10 };
   head(15, "Local Intelligence — the next page", "/intelligence", body);
