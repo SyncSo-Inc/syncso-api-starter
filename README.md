@@ -54,9 +54,11 @@ plan and above.
 
 **`/intelligence`** — ask what someone should do, in the words they
 would use. Everything on in that window and area is read against the request
-and comes back ranked, each result carrying a sentence you can show verbatim.
-About 8-12s and 2-5 credits for the first 50 results with reasons; with
-`reasons: false`, about 3-6s and 2-3 credits.
+and comes back ranked. About 4-7s. `effort` sets how much comes back and what
+it costs: `low`, the default, up to 100 results for 2-4 credits; `medium` up
+to 150 for 2-5; `high` up to 200 for 2-7, the first 50 with a sentence saying
+why each fits. `reasons: true` puts that sentence, safe to show verbatim, on
+every result, for 2 credits per 50 and a few seconds more.
 
 One request is one call, however many interests it names, and the order it
 comes back in is the reading — do not split it, and do not re-rank it.
@@ -86,7 +88,7 @@ and `coverImage(exp)` in [`src/print.ts`](src/print.ts) picks the one to lead
 with. Some image URLs are presigned and expire, so fetch them rather than
 storing the URL.
 
-Local Intelligence adds a reason to every result:
+With `reasons: true`, Local Intelligence adds a reason to each result:
 
 ```
 3. Ahimsa
@@ -139,10 +141,11 @@ const results = await syncso.featured({
 });
 ```
 
-`syncso.intelligence()` takes the request as a sentence and answers it ranked,
-each result carrying its own `reason`. Costs more than `search` (about 8–12s
-and 2–5 credits for the first 50 results, against about a second and 1), so it
-earns its keep once you have something to say about the person:
+`syncso.intelligence()` takes the request as a sentence and answers it ranked;
+with `reasons: true` each result carries its own `reason`. Costs more than
+`search` (about 4–7s and 2–4 credits at the default `effort`, against about a
+second and 1), so it earns its keep once you have something to say about the
+person:
 
 ```ts
 const answer = await syncso.intelligence({
@@ -151,6 +154,7 @@ const answer = await syncso.intelligence({
     "are vegan, one uses a wheelchair so step-free access is required. They " +
     "want to sit together and talk, not stand in a crowd. Under $60 a head.",
   place: "Lower East Side",
+  reasons: true,           // a sentence on each result saying why it fits
 });
 
 console.log(answer.understood);            // show this first
@@ -203,26 +207,28 @@ that returns 4 rows costs 1 credit. Every response reports its own cost in
 ## MCP server
 
 To let Claude, Cursor or an agent search the catalogue during a conversation,
-you don't need this repo at all — point the client at our MCP endpoint:
+you don't need this repo at all — point the client at one of our MCP servers:
 
-```
-https://rtdb.syncso.com/partner/mcp
-```
+| Server | Tool | |
+|---|---|---|
+| `https://rtdb.syncso.com/partner/mcp/search` | `search_experiences` | Finds events; your agent does the choosing. 1 credit per 50 results. |
+| `https://rtdb.syncso.com/partner/mcp/intelligence` | `find_things_to_do` | The whole ask in one call, ranked. Priced as `/intelligence` above. |
 
 ```json
 {
   "mcpServers": {
     "syncso": {
-      "url": "https://rtdb.syncso.com/partner/mcp",
+      "url": "https://rtdb.syncso.com/partner/mcp/intelligence",
       "headers": { "Authorization": "Bearer rtdb_live_..." }
     }
   }
 }
 ```
 
-It exposes two tools — `find_things_to_do` and `get_details` — using the
-same key, limits and billing as the REST API above, and sends the agent
-workflow below as `instructions` on connect.
+Each uses the same key, limits and billing as the REST API above, and sends
+the agent workflow below as `instructions` on connect. The tools take the
+endpoints' own choices: `include` on either, `effort` and `reasons` on
+`find_things_to_do`.
 
 End users who connect with their own account (rather than your key) are
 additionally offered payment tools, so they can subscribe without leaving
@@ -241,8 +247,8 @@ use the SyncSo tools to search real events and places.
 
 Everything else — how to phrase a search, build a time window, handle a
 follow-up, what never to tell the user — is in the tool descriptions, which
-the model reads anyway. [`integration/`](integration/) holds the two tool
-definitions in OpenAI and Anthropic shapes and a short executor for
+the model reads anyway. [`integration/`](integration/) holds the tool
+definition in OpenAI and Anthropic shapes and a short executor for
 frameworks that do not speak MCP. See
 [`integration/README.md`](integration/README.md).
 
@@ -253,4 +259,4 @@ frameworks that do not speak MCP. See
 | **API manual** | [syncso.com/partner-api](https://syncso.com/partner-api) |
 | **Interactive explorer** | [rtdb.syncso.com/partner/docs](https://rtdb.syncso.com/partner/docs) |
 | **Base URL** | `https://api.syncso.com/v1` |
-| **MCP endpoint** | `https://rtdb.syncso.com/partner/mcp` |
+| **MCP servers** | `https://rtdb.syncso.com/partner/mcp/search`, `https://rtdb.syncso.com/partner/mcp/intelligence` |
