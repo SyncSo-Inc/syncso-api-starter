@@ -141,6 +141,16 @@ const results = await syncso.featured({
 });
 ```
 
+Add `categories` (names from `/meta`, up to five) and the page is everything
+in those categories, the featured ones first, at the same price:
+
+```ts
+const comedy = await syncso.featured({
+  location: { city: "New York" },
+  categories: ["Comedy"],
+});
+```
+
 `syncso.intelligence()` takes the request as a sentence and answers it ranked;
 with `reasons: true` each result carries its own `reason`. Costs more than
 `search` (about 4–7s and 2–4 credits at the default `effort`, against about a
