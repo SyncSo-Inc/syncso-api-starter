@@ -26,7 +26,7 @@ a single one:
 ```bash
 npm run examples                  # all fifteen
 npm run examples -- search        # the five /search examples
-npm run examples -- featured      # the five /featured examples
+npm run examples -- featured      # the five Picked (/featured) examples
 npm run examples -- intelligence  # the five /intelligence examples
 npm run examples -- 12            # just number 12
 ```
@@ -41,7 +41,7 @@ npm run examples -- 12            # just number 12
 | 4 | Cocktails and trivia in Williamsburg | one neighbourhood, and the widened-area check |
 | 5 | Live music after 9pm | ranking preferences, and page 2 by cursor |
 
-**`/featured`** — a curated pool per city, no query. A second or two. Starter
+**Picked** (`/featured`) — our picks for each city, no query. A second or two. Starter
 plan and above.
 
 | | | |
@@ -88,7 +88,7 @@ and `coverImage(exp)` in [`src/print.ts`](src/print.ts) picks the one to lead
 with. Some image URLs are presigned and expire, so fetch them rather than
 storing the URL.
 
-With `reasons: true`, Local Intelligence adds a reason to each result:
+With `reasons: true`, Local Life Intelligence adds a reason to each result:
 
 ```
 3. Ahimsa
@@ -142,7 +142,7 @@ const results = await syncso.featured({
 ```
 
 Add `categories` (names from `/meta`, up to five) and the page is everything
-in those categories, the featured ones first, at the same price:
+in those categories, our picks first, at the same price:
 
 ```ts
 const comedy = await syncso.featured({
@@ -206,7 +206,7 @@ catch (err) {
 ```
 
 Common codes: `unauthorized`, `forbidden_scope` (this key cannot use Local
-Intelligence), `forbidden_tier` (`/featured` needs Starter or above),
+Life Intelligence), `forbidden_tier` (Picked needs Starter or above),
 `invalid_request`, `rate_limited`, `quota_exceeded`, `insufficient_credits`.
 The SDK retries rate limits and server errors on its own; the rest are yours.
 
