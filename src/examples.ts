@@ -266,7 +266,7 @@ async function searchRankedAndPaged(): Promise<void> {
 /** 6. The whole request: a city. Nothing else is required. */
 async function featuredCity(): Promise<void> {
   const body = { location: { city: "New York" }, limit: 20 };
-  head(6, "Featured — what is worth knowing in New York", "/featured", body);
+  head(6, "Picked — what is worth knowing in New York", "/featured", body);
   const started = Date.now();
   const res = await syncso.featured(body);
   printExperiences(res.experiences);
@@ -277,7 +277,7 @@ async function featuredCity(): Promise<void> {
 /** 7. Narrowed to tonight. */
 async function featuredTonight(): Promise<void> {
   const body = { location: { city: "New York" }, time_windows: [tonight()], limit: 20 };
-  head(7, "Featured — tonight only", "/featured", body);
+  head(7, "Picked — tonight only", "/featured", body);
   const started = Date.now();
   const res = await syncso.featured(body);
   printExperiences(res.experiences);
@@ -293,7 +293,7 @@ async function featuredSoonest(): Promise<void> {
     sort: "time" as const,
     limit: 20,
   };
-  head(8, "Featured — soonest first (sort: time)", "/featured", body);
+  head(8, "Picked — soonest first (sort: time)", "/featured", body);
   const started = Date.now();
   const res = await syncso.featured(body);
   printExperiences(res.experiences);
@@ -309,7 +309,7 @@ async function featuredWeekend(): Promise<void> {
     sort: "score" as const,
     limit: 20,
   };
-  head(9, "Featured — this weekend", "/featured", body);
+  head(9, "Picked — this weekend", "/featured", body);
   const started = Date.now();
   const res = await syncso.featured(body);
   printExperiences(res.experiences);
@@ -323,7 +323,7 @@ async function featuredWeekend(): Promise<void> {
  */
 async function featuredPaged(): Promise<void> {
   const body = { location: { city: "New York" }, time_windows: [tomorrow()], limit: 20 };
-  head(10, "Featured — tomorrow, then page 2 by cursor", "/featured", body);
+  head(10, "Picked — tomorrow, then page 2 by cursor", "/featured", body);
   const started = Date.now();
   const res = await syncso.featured(body);
   printExperiences(res.experiences);
@@ -393,7 +393,7 @@ async function liThreeFriends(): Promise<void> {
     reasons: true,
     limit: 10,
   };
-  head(11, "Local Intelligence — three friends, first time in NYC", "/intelligence", body);
+  head(11, "Local Life Intelligence — three friends, first time in NYC", "/intelligence", body);
   console.log("(about 10s: reading the catalogue against this request)\n");
   const started = Date.now();
   const res = await syncso.intelligence(body);
@@ -418,7 +418,7 @@ async function liConstraints(): Promise<void> {
     reasons: true,
     limit: 10,
   };
-  head(12, "Local Intelligence — hard constraints, read not matched", "/intelligence", body);
+  head(12, "Local Life Intelligence — hard constraints, read not matched", "/intelligence", body);
   const started = Date.now();
   const res = await syncso.intelligence(body);
   printAnswer(res);
@@ -444,7 +444,7 @@ async function liTwoWindows(): Promise<void> {
     reasons: true,
     limit: 10,
   };
-  head(13, "Local Intelligence — two windows, and the gap between them", "/intelligence", body);
+  head(13, "Local Life Intelligence — two windows, and the gap between them", "/intelligence", body);
   console.log("(two windows; the hours between them are not searched)\n");
   const started = Date.now();
   const res = await syncso.intelligence(body);
@@ -465,7 +465,7 @@ async function liLandmark(): Promise<void> {
     reasons: true,
     limit: 10,
   };
-  head(14, "Local Intelligence — a landmark, not a neighbourhood", "/intelligence", body);
+  head(14, "Local Life Intelligence — a landmark, not a neighbourhood", "/intelligence", body);
   const started = Date.now();
   const res = await syncso.intelligence(body);
   printAnswer(res);
@@ -479,7 +479,7 @@ async function liLandmark(): Promise<void> {
  */
 async function liNextPage(): Promise<void> {
   const body = { message: "what is on tonight in the East Village", limit: 10 };
-  head(15, "Local Intelligence — the next page", "/intelligence", body);
+  head(15, "Local Life Intelligence — the next page", "/intelligence", body);
   const started = Date.now();
   const first = await syncso.intelligence(body);
   printAnswer(first);
