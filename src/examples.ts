@@ -261,7 +261,7 @@ async function searchRankedAndPaged(): Promise<void> {
 
 // === /featured ===========================================================
 // The no-query endpoint, for surfaces where nobody has typed anything.
-// A second or two. Starter plan and above.
+// A second or two. On every plan, free included.
 
 /** 6. The whole request: a city. Nothing else is required. */
 async function featuredCity(): Promise<void> {
@@ -542,7 +542,7 @@ try {
       console.error("This key lacks the `intelligence` scope — examples 11-15 need it.");
     }
     if (error.code === "forbidden_tier") {
-      console.error("/featured is Starter plan and above — examples 6-10 need it.");
+      console.error("Picked (/featured) is not included for this account — examples 6-10 need it. Write to official@syncso.com.");
     }
     if (error.code === "unauthorized") {
       console.error("Check SYNCSO_API_KEY in .env — it should start with rtdb_live_.");

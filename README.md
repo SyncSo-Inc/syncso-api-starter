@@ -41,8 +41,8 @@ npm run examples -- 12            # just number 12
 | 4 | Cocktails and trivia in Williamsburg | one neighbourhood, and the widened-area check |
 | 5 | Live music after 9pm | ranking preferences, and page 2 by cursor |
 
-**Picked** (`/featured`) — our picks for each city, no query. A second or two. Starter
-plan and above.
+**Picked** (`/featured`) — our picks for each city, no query. A second or two. On
+every plan, free included.
 
 | | | |
 |---|---|---|
@@ -72,7 +72,7 @@ comes back in is the reading — do not split it, and do not re-rank it.
 | 15 | What is on tonight, then page 2 | the same body plus the cursor |
 
 Each prints its request body, then the results, then latency and credits.
-Examples 6-10 need the Starter plan or above; 11-15 need the `intelligence` scope.
+Examples 11-15 need the `intelligence` scope; the rest run on any plan, free included.
 
 ```
 3. Roy Hargrove Big Band Monthly Residency
@@ -199,14 +199,14 @@ show reads as 5pm in California.
 ```ts
 catch (err) {
   if (err instanceof SyncSoError) {
-    err.code;       // "forbidden_tier"
+    err.code;       // "forbidden_scope"
     err.requestId;  // quote this to support
   }
 }
 ```
 
 Common codes: `unauthorized`, `forbidden_scope` (this key cannot use Local
-Life Intelligence), `forbidden_tier` (Picked needs Starter or above),
+Life Intelligence), `forbidden_tier` (Picked is not included for this account),
 `invalid_request`, `rate_limited`, `quota_exceeded`, `insufficient_credits`.
 The SDK retries rate limits and server errors on its own; the rest are yours.
 
