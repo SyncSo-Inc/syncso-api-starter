@@ -136,7 +136,9 @@ requireKey();
 const syncso = new SyncSo();
 
 // === /search =============================================================
-// Fast and cheap: under a second with a query, about 3s to browse; 1 credit per 50 results.
+// Fast and cheap: under a second with a query, about 3s to browse; 1 credit
+// per 50 results. `detail: "full"` (example 5) adds images, coordinates, page
+// details and hosts to each result, for 1 credit per 20.
 //
 // Omitting `query` selects browse mode, where the filters are the intent
 // (example 3). A blank string is rejected on purpose: an empty search box
@@ -228,8 +230,9 @@ async function searchNeighbourhood(): Promise<void> {
 }
 
 /**
- * 5. Ranking preferences, and paging. The lift is bounded: relevance still
- * carries most of the order.
+ * 5. Ranking preferences, full detail, and paging. The lift is bounded:
+ * relevance still carries most of the order. `media` counts only with
+ * `detail: "full"`, and `detail` must be the same on every page.
  */
 async function searchRankedAndPaged(): Promise<void> {
   const body = {
@@ -237,6 +240,7 @@ async function searchRankedAndPaged(): Promise<void> {
     location: { city: "New York" },
     time_windows: [lateTonight()],
     ranking: { prefer_popularity: true, prefer_uniqueness: true },
+    detail: "full" as const,
     media: { images_per_result: 1 },
     limit: 3,
   };

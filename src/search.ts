@@ -30,6 +30,8 @@ try {
     query,
     location: { city },
     limit,
+    // Images come with "full": 1 credit per 20 results, against 1 per 50 for "basic".
+    detail: "full",
     // Requirements are tag ids from GET /meta; each one is a must.
     ...(flags.includes("--free") ? { requirements: ["is_free:true"] } : {}),
   });

@@ -32,6 +32,7 @@ npm run examples -- 12            # just number 12
 ```
 
 **`/search`** — events and things to do. Under a second with a query, about 3s to browse; 1 credit per 50 results.
+`detail: "full"` adds images, coordinates, page details and hosts to each result, for 1 credit per 20.
 
 | | | |
 |---|---|---|
@@ -39,7 +40,7 @@ npm run examples -- 12            # just number 12
 | 2 | Comedy within 3 miles of SoHo | a circle instead of a city; results carry `distance_mi` |
 | 3 | Free indoor things this weekend | **no query at all** — the filters are the intent |
 | 4 | Cocktails and trivia in Williamsburg | one neighbourhood, and the widened-area check |
-| 5 | Live music after 9pm | ranking preferences, and page 2 by cursor |
+| 5 | Live music after 9pm | ranking preferences, `detail: "full"` for images, and page 2 by cursor |
 
 **Picked** (`/featured`) — our picks for each city, no query. A second or two. On
 every plan, free included.
@@ -83,9 +84,9 @@ Examples 11-15 need the `intelligence` scope; the rest run on any plan, free inc
 — 1.2s · 1 credit(s) · req_3f9c2a7b1d4e6f80
 ```
 
-Every result carries up to three images by default (`media.images_per_result`),
-and `coverImage(exp)` in [`src/print.ts`](src/print.ts) picks the one to lead
-with. Some image URLs are presigned and expire, so fetch them rather than
+Picked results, and `/search` results with `detail: "full"`, carry up to three
+images by default (`media.images_per_result`), and `coverImage(exp)` in
+[`src/print.ts`](src/print.ts) picks the one to lead with. Some image URLs are presigned and expire, so fetch them rather than
 storing the URL.
 
 With `reasons: true`, Local Life Intelligence adds a reason to each result:
