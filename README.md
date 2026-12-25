@@ -55,11 +55,13 @@ every plan, free included.
 
 **`/intelligence`** — ask what someone should do, in the words they
 would use. Everything on in that window and area is read against the request
-and comes back ranked. About 4-7s. `effort` sets how much comes back and what
-it costs: `low`, the default, up to 100 results for 2-4 credits; `medium` up
-to 150 for 2-5; `high` up to 200 for 2-7, the first 50 with a sentence saying
-why each fits. `reasons: true` puts that sentence, safe to show verbatim, on
-every result, for 2 credits per 50 and a few seconds more.
+and comes back ranked. About 4-7s. `effort` sets how many results:
+`low`, the default, up to 100; `high` up to 200. `detail` sets what each
+carries: `full` adds images, coordinates, page details and detailed host
+descriptions. From 2-3 credits at `low` and 2-5 at `high` in `basic`, the
+default; 2-6 and 2-11 in `full`. `reasons: true` puts a sentence saying why it
+fits, safe to show verbatim, on every result that answers, for 2 credits per
+50 and a few seconds more.
 
 One request is one call, however many interests it names, and the order it
 comes back in is the reading — do not split it, and do not re-rank it.
@@ -154,7 +156,7 @@ const comedy = await syncso.featured({
 
 `syncso.intelligence()` takes the request as a sentence and answers it ranked;
 with `reasons: true` each result carries its own `reason`. Costs more than
-`search` (about 4–7s and 2–4 credits at the default `effort`, against about a
+`search` (about 4–7s and from 2–3 credits at the default settings, against about a
 second and 1), so it earns its keep once you have something to say about the
 person:
 

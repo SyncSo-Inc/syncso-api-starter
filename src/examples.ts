@@ -349,10 +349,11 @@ async function featuredPaged(): Promise<void> {
 // === /intelligence =======================================================
 // Ask what someone should do, in the words they would use. Everything on in
 // that window and area is read against the request -- a thousand rows and
-// more -- and comes back ranked. About 4-7s and, at the default `effort`
-// ("low", up to 100 results), 2-4 credits; "medium" (up to 150) is 2-5 and
-// "high" (up to 200) 2-7. `reasons: true` puts a sentence you can show
-// verbatim on each result, for 2 credits per 50 and a few seconds more.
+// more -- and comes back ranked, in about 4-7s. `effort` is how many results
+// ("low" up to 100, "high" up to 200) and `detail` what each carries: "full"
+// adds images, coordinates, page details and hosts. From 2-3 credits at the
+// defaults to 11. `reasons: true` puts a sentence you can show verbatim on
+// each result that answers, for 2 credits per 50 and a few seconds more.
 // Against about a second and 1 credit for search, it earns its keep when
 // you have something to say about the person.
 //
@@ -376,7 +377,7 @@ function printAnswer(res: AskResponse): void {
     // The reason, not a placeholder -- rewriting it costs the reader the
     // reasoning, and writing your own from the title loses what the row says.
     if (row.reason) console.log(`   why: ${row.reason}`);
-    if (row.images[0]) console.log(`   image: ${row.images[0]}`);
+    if (row.images?.[0]) console.log(`   image: ${row.images[0]}`);
     if (row.link) console.log(`   ${row.link}`);
     console.log("");
   });
@@ -394,6 +395,7 @@ async function liThreeFriends(): Promise<void> {
       "Three of us are visiting NYC for the first time, mid-twenties, staying "
       + "in SoHo, out tonight. Something social but not touristy, around $$ a "
       + "head. We like live music and bars and would rather not do anything formal.",
+    detail: "full" as const,
     reasons: true,
     limit: 10,
   };
@@ -419,6 +421,7 @@ async function liConstraints(): Promise<void> {
       + "access is required. They want to sit together and talk, not stand in "
       + "a crowd. Under $60 a head.",
     place: "Lower East Side",
+    detail: "full" as const,
     reasons: true,
     limit: 10,
   };
@@ -445,6 +448,7 @@ async function liTwoWindows(): Promise<void> {
     // with Saturday morning between them, which is not searched. One span
     // from Friday 17:00 to Saturday 23:59 would answer with it.
     when: thisWeekend(),
+    detail: "full" as const,
     reasons: true,
     limit: 10,
   };
@@ -466,6 +470,7 @@ async function liLandmark(): Promise<void> {
     message: "Somewhere quiet to read for an hour this afternoon.",
     place: "near the Guggenheim",
     radius_mi: 1,
+    detail: "full" as const,
     reasons: true,
     limit: 10,
   };
