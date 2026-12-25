@@ -32,7 +32,7 @@ npm run examples -- 12            # just number 12
 ```
 
 **`/search`** — events and things to do. Under a second with a query, about 3s to browse; 1 credit per 50 results.
-`detail: "full"` adds images, coordinates, page details and hosts to each result, for 1 credit per 20.
+`detail: "full"` adds images, coordinates, page details and detailed host descriptions to each result, for 1 credit per 20.
 
 | | | |
 |---|---|---|

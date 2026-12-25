@@ -138,7 +138,7 @@ const syncso = new SyncSo();
 // === /search =============================================================
 // Fast and cheap: under a second with a query, about 3s to browse; 1 credit
 // per 50 results. `detail: "full"` (example 5) adds images, coordinates, page
-// details and hosts to each result, for 1 credit per 20.
+// details and detailed host descriptions to each result, for 1 credit per 20.
 //
 // Omitting `query` selects browse mode, where the filters are the intent
 // (example 3). A blank string is rejected on purpose: an empty search box
