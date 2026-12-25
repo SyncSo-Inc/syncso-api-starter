@@ -224,7 +224,7 @@ you don't need this repo at all — point the client at one of our MCP servers:
 
 | Server | Tool | |
 |---|---|---|
-| `https://rtdb.syncso.com/partner/mcp/search` | `search_experiences` | Finds events; your agent does the choosing. 1 credit per 50 results. |
+| `https://rtdb.syncso.com/partner/mcp/search` | `search_experiences` | Finds events; your agent does the choosing. 1 credit per 50 results, or per 20 with `detail: "full"`. |
 | `https://rtdb.syncso.com/partner/mcp/intelligence` | `find_things_to_do` | The whole ask in one call, ranked. Priced as `/intelligence` above. |
 
 ```json
@@ -240,8 +240,8 @@ you don't need this repo at all — point the client at one of our MCP servers:
 
 Each uses the same key, limits and billing as the REST API above, and sends
 the agent workflow below as `instructions` on connect. The tools take the
-endpoints' own choices: `include` on either, `effort` and `reasons` on
-`find_things_to_do`.
+endpoints' own choices: `detail` and `include` on either, `effort` and
+`reasons` on `find_things_to_do`. Results have pictures with `detail: "full"`.
 
 End users who connect with their own account (rather than your key) are
 additionally offered payment tools, so they can subscribe without leaving
