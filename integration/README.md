@@ -57,7 +57,7 @@ node --env-file=.env integration/execute.ts
 
 | Tool | What | Cost |
 |---|---|---|
-| `find_things_to_do` | The whole ask in one call — events, shows, classes, restaurants, bars, museums — ranked | By `effort`: 2-4 credits at `low` (the default, up to 100 results), 2-5 at `medium` (up to 150), 2-7 at `high` (up to 200). A reason on every result (`reasons: true`) adds 2 credits per 50. |
+| `find_things_to_do` | The whole ask in one call — events, shows, classes, restaurants, bars, museums — ranked | As `/intelligence`: with `detail: "basic"` (the default) 1 credit plus 1 per 50 results, with `"full"` (pictures, coordinates, practical notes, hosts) 1 plus 1 per 20, never under 2. `effort` sets the most that come back: `low` 100 (the default), `high` 200. A reason on every result (`reasons: true`) adds 2 per 50. |
 
 One, deliberately. Every tool definition is re-sent on every model request
 for the life of your integration, alongside whatever else you have mounted,

@@ -15,11 +15,11 @@
         "place": {
           "type": "string",
           "maxLength": 120,
-          "description": "A place they named — neighbourhood, borough, city, landmark or address — when you hold it exactly. Say where ONE way: this, or the place in `request`, or `lat`/`lng`. Two ways that name different places are not searched; the answer asks which one."
+          "description": "A place they named — neighbourhood, borough, city, region or address — when you hold it exactly. It overrides a place in `request`. Never with `lat`/`lng`: a call with both is refused."
         },
         "lat": {
           "type": "number",
-          "description": "Their position, for \"near me\" / \"around here\". Send both `lat` and `lng`; either alone is ignored. Only when they want to search around where they are: then name no place in `request` or `place`. A position and a different named place are not searched; the answer asks which one."
+          "description": "Their position, for \"near me\" / \"around here\". Send both `lat` and `lng`; either alone is ignored. Only when they want to search around where they are: then name no place in `request`. Never with `place`: a call with both is refused. A position and a different place in `request` are not searched; the answer asks which one."
         },
         "lng": {
           "type": "number",
@@ -52,10 +52,9 @@
           "type": "string",
           "enum": [
             "low",
-            "medium",
             "high"
           ],
-          "description": "How much comes back. Left out it is `low`: up to 100 results. `medium`: up to 150. `high`: up to 200, read from further down what is on, the first 50 with a reason. More costs more."
+          "description": "How many results at most. Left out it is `low`: up to 100. `high`: up to 200, read from further down what is on. More costs more."
         },
         "include": {
           "type": "array",
@@ -68,7 +67,7 @@
               "tags"
             ]
           },
-          "description": "More about each result, only when the person needs it: `hosts` (who puts it on), `audience_fit` (who it suits), `information` (the page's practical notes), `tags`. Left out, a result still has its time, place, price, link and picture."
+          "description": "More about each result, only when the person needs it: `audience_fit` (who it suits), `tags`. `hosts` (who puts it on) and `information` (the page's practical notes) come with `detail: \"full\"` and are refused without it."
         },
         "limit": {
           "type": "integer",
@@ -83,6 +82,14 @@
         "reasons": {
           "type": "boolean",
           "description": "Send true when you will show the person why each result fits: each row then carries a sentence saying so, and the answer takes a few seconds longer and costs a little more. Left out, rows come without one. A next page keeps the first page's choice."
+        },
+        "detail": {
+          "type": "string",
+          "enum": [
+            "basic",
+            "full"
+          ],
+          "description": "What each result carries. Left out it is `basic`: time, place, price, summary and link. `full` adds pictures, coordinates, `information` and `hosts`, and costs more: send it when you will show pictures or need one of those. A next page keeps the first page's choice."
         }
       },
       "required": [

@@ -32,6 +32,7 @@ npm run examples -- 12            # just number 12
 ```
 
 **`/search`** — events and things to do. Under a second with a query, about 3s to browse; 1 credit per 50 results.
+`detail: "full"` adds images, coordinates, page details and detailed host descriptions to each result, for 1 credit per 20.
 
 | | | |
 |---|---|---|
@@ -39,7 +40,7 @@ npm run examples -- 12            # just number 12
 | 2 | Comedy within 3 miles of SoHo | a circle instead of a city; results carry `distance_mi` |
 | 3 | Free indoor things this weekend | **no query at all** — the filters are the intent |
 | 4 | Cocktails and trivia in Williamsburg | one neighbourhood, and the widened-area check |
-| 5 | Live music after 9pm | ranking preferences, and page 2 by cursor |
+| 5 | Live music after 9pm | ranking preferences, `detail: "full"` for images, and page 2 by cursor |
 
 **Picked** (`/featured`) — our picks for each city, no query. A second or two. On
 every plan, free included.
@@ -54,11 +55,13 @@ every plan, free included.
 
 **`/intelligence`** — ask what someone should do, in the words they
 would use. Everything on in that window and area is read against the request
-and comes back ranked. About 4-7s. `effort` sets how much comes back and what
-it costs: `low`, the default, up to 100 results for 2-4 credits; `medium` up
-to 150 for 2-5; `high` up to 200 for 2-7, the first 50 with a sentence saying
-why each fits. `reasons: true` puts that sentence, safe to show verbatim, on
-every result, for 2 credits per 50 and a few seconds more.
+and comes back ranked. About 4-7s. `effort` sets how many results:
+`low`, the default, up to 100; `high` up to 200. `detail` sets what each
+carries: `full` adds images, coordinates, page details and detailed host
+descriptions. From 2-3 credits at `low` and 2-5 at `high` in `basic`, the
+default; 2-6 and 2-11 in `full`. `reasons: true` puts a sentence saying why it
+fits, safe to show verbatim, on every result that answers, for 2 credits per
+50 and a few seconds more.
 
 One request is one call, however many interests it names, and the order it
 comes back in is the reading — do not split it, and do not re-rank it.
@@ -83,9 +86,9 @@ Examples 11-15 need the `intelligence` scope; the rest run on any plan, free inc
 — 1.2s · 1 credit(s) · req_3f9c2a7b1d4e6f80
 ```
 
-Every result carries up to three images by default (`media.images_per_result`),
-and `coverImage(exp)` in [`src/print.ts`](src/print.ts) picks the one to lead
-with. Some image URLs are presigned and expire, so fetch them rather than
+Picked results, and `/search` results with `detail: "full"`, carry up to three
+images by default (`media.images_per_result`), and `coverImage(exp)` in
+[`src/print.ts`](src/print.ts) picks the one to lead with. Some image URLs are presigned and expire, so fetch them rather than
 storing the URL.
 
 With `reasons: true`, Local Life Intelligence adds a reason to each result:
@@ -153,7 +156,7 @@ const comedy = await syncso.featured({
 
 `syncso.intelligence()` takes the request as a sentence and answers it ranked;
 with `reasons: true` each result carries its own `reason`. Costs more than
-`search` (about 4–7s and 2–4 credits at the default `effort`, against about a
+`search` (about 4–7s and from 2–3 credits at the default settings, against about a
 second and 1), so it earns its keep once you have something to say about the
 person:
 
@@ -221,7 +224,7 @@ you don't need this repo at all — point the client at one of our MCP servers:
 
 | Server | Tool | |
 |---|---|---|
-| `https://rtdb.syncso.com/partner/mcp/search` | `search_experiences` | Finds events; your agent does the choosing. 1 credit per 50 results. |
+| `https://rtdb.syncso.com/partner/mcp/search` | `search_experiences` | Finds events; your agent does the choosing. 1 credit per 50 results, or per 20 with `detail: "full"`. |
 | `https://rtdb.syncso.com/partner/mcp/intelligence` | `find_things_to_do` | The whole ask in one call, ranked. Priced as `/intelligence` above. |
 
 ```json
@@ -237,8 +240,8 @@ you don't need this repo at all — point the client at one of our MCP servers:
 
 Each uses the same key, limits and billing as the REST API above, and sends
 the agent workflow below as `instructions` on connect. The tools take the
-endpoints' own choices: `include` on either, `effort` and `reasons` on
-`find_things_to_do`.
+endpoints' own choices: `detail` and `include` on either, `effort` and
+`reasons` on `find_things_to_do`. Results have pictures with `detail: "full"`.
 
 End users who connect with their own account (rather than your key) are
 additionally offered payment tools, so they can subscribe without leaving

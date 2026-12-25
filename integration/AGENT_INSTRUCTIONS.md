@@ -62,20 +62,22 @@ Leave `limit` out: the answer is then as long as the request has answers —
 a page of 50 for a narrow request, up to 100 for a wide one. A smaller
 number does not come back sooner.
 
-Three things are yours to choose. Leave each out unless the ask calls for
+Four things are yours to choose. Leave each out unless the ask calls for
 it: each makes the answer longer and costs more.
 
-- `effort`: how much comes back. `low` is the default, up to 100 results;
-  `medium` up to 150; `high` up to 200, the first 50 with a reason.
+- `effort`: how many at most. `low` is the default, up to 100 results;
+  `high` up to 200.
+- `detail`: what each result carries. `basic` is the default: time, place,
+  price, summary and link. `full` adds pictures, coordinates, practical
+  notes and hosts.
 - `reasons: true`: a sentence on each result saying why it fits them.
-- `include`: more on every result — `hosts` (who puts it on),
-  `audience_fit` (who it suits), `information` (practical notes), `tags`.
+- `include`: more on every result — `audience_fit` (who it suits), `tags`.
 
 ## Showing the answer
 
 Each row arrives finished, laid out as the card to show:
 
-    ![name](the picture)
+    ![name](the picture, with `detail: "full"`)
 
     **name** — why it suits this person, when the row has it
     time · location · price
@@ -125,8 +127,9 @@ area we cover is neither empty nor a failure: we cover New York and the San Fran
 for now, and nothing was searched. Say that in a sentence, and do not
 search one of those in its place unless they ask for it. An answer that asks
 which city, or which of two places you sent, is a question for the user: ask
-it, then call again with one place. Send `lat`/`lng` only for "near me".
+it, then call again with one place. `place` overrides the request; never send
+it with `lat`/`lng`, which are only for "near me".
 
-On `rate_limited` or `server_busy`, wait the seconds given and retry. On
-`insufficient_credits` or `quota_exceeded`, stop: the answer says what
-happened and what to do next.
+When a reply says SyncSo is busy or a limit was reached, wait the seconds
+it gives and call again. When it says credits or the month's allowance ran
+out, stop: the reply says what happened and what to do next.
