@@ -32,7 +32,9 @@ export function when(exp: Experience): string {
 
 export function where(exp: Experience): string {
   if (exp.is_online) return "Online";
-  return [exp.location?.name, exp.location?.neighborhood].filter(Boolean).join(", ");
+  const place = [exp.location?.name, exp.location?.neighborhood].filter(Boolean).join(", ");
+  // A neighbourhood search also covers five miles around it.
+  return exp.location?.in_area === false ? `${place} (outside the area asked for)` : place;
 }
 
 export function price(exp: Experience): string {
