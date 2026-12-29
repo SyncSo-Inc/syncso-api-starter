@@ -197,6 +197,12 @@ show reads as 5pm in California.
 **A neighbourhood that matches nothing widens to the whole city.** Check
 `meta.normalized.area_scope` before telling anyone results are "in Williamsburg".
 
+**A neighbourhood search also covers five miles around the neighbourhood.**
+Each result's `location.in_area` says whether it is in the neighbourhood itself,
+and `meta.area_results` counts both kinds on the page. The order is by
+relevance, so the two are mixed: group by `in_area` yourself if you want the
+neighbourhood's own results first.
+
 ## Errors
 
 ```ts

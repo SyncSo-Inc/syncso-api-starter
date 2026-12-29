@@ -206,7 +206,8 @@ async function searchBrowse(): Promise<void> {
 
 /**
  * 4. One neighbourhood. A neighbourhood covers its own ground and everything
- * within five miles of its centre, nearest first.
+ * within five miles of its centre; each result says whether it is in the
+ * neighbourhood itself.
  */
 async function searchNeighbourhood(): Promise<void> {
   const body = {
@@ -225,6 +226,14 @@ async function searchNeighbourhood(): Promise<void> {
   const scope = (res.meta.normalized?.area_scope ?? {}) as Record<string, string>;
   if (Object.values(scope).includes("relaxed")) {
     console.log(`Note: "${body.location.area_text}" matched nothing; widened to the whole city.\n`);
+  }
+
+  // The search also covers five miles around the neighbourhood, and the order
+  // is by relevance, so results in it and near it are mixed. Each result says
+  // which it is (`location.in_area`), and the page counts them.
+  const area = res.meta.area_results as { in_area: number; nearby: number } | undefined;
+  if (area) {
+    console.log(`${area.in_area} of these are in ${body.location.area_text} itself; ${area.nearby} are near it.\n`);
   }
   footer(res, started);
 }
